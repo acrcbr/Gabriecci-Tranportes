@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gabriecci Transportes | Excelência em Logística</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            flex-direction: column;
+            gap: 1.5rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .fleet-card {
+            transition: all 0.3s ease;
+        }
+
+        .fleet-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-blue-500"></div>
+        <div class="text-center">
+            <p class="text-xl font-bold">A preparar mensagem...</p>
+            <p class="text-sm text-slate-400">A abrir o WhatsApp da Gabriecci para a Central 38 99895-7863</p>
+        </div>
+    </div>
+
+    <!-- Navegação -->
+    <nav class="fixed w-full z-50 glass-nav border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center gap-2">
+                        <i class="fas fa-truck-moving text-blue-700 text-3xl"></i>
+                        <span class="text-2xl font-extrabold tracking-tight text-slate-900 uppercase">Gabriecci</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <button onclick="switchTab('inicio')" class="nav-link font-medium text-slate-600 hover:text-blue-700 transition">Início</button>
+                    <button onclick="switchTab('historia')" class="nav-link font-medium text-slate-600 hover:text-blue-700 transition">Sobre Nós</button>
+                    <button onclick="switchTab('frota')" class="nav-link font-medium text-slate-600 hover:text-blue-700 transition">Frota</button>
+                    <button onclick="switchTab('contrate')" class="bg-blue-700 text-white px-6 py-2 rounded-full font-bold hover:bg-blue-800 transition shadow-lg shadow-blue-200">Pedir Cotação</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-20">
+        <!-- Secção Início -->
+        <section id="inicio" class="tab-content active">
+            <div class="relative h-[85vh] flex items-center overflow-hidden hero-gradient">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="max-w-3xl">
+                        <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight">
+                            Gabriecci: Sua Carga em <span class="text-blue-400">Boas Mãos.</span>
+                        </h1>
+                        <p class="text-xl text-slate-300 mb-10 leading-relaxed">
+                            Transporte rodoviário com confiança e agilidade. Solicite seu orçamento agora e fale diretamente com nossa central no WhatsApp: 38 99895-7863.
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <button onclick="switchTab('contrate')" class="bg-green-600 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-green-700 transition shadow-xl flex items-center gap-3">
+                                <i class="fab fa-whatsapp text-2xl"></i> Solicitar Frete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Aba CONTRATE-NOS -->
+        <section id="contrate" class="tab-content py-20 px-4 bg-slate-900 text-white min-h-screen">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <div class="inline-flex items-center gap-2 bg-blue-500/20 text-blue-400 px-4 py-2 rounded-full mb-4 font-semibold text-sm border border-blue-500/30">
+                        <i class="fas fa-headset"></i> Atendimento Gabriecci: 38 99895-7863
+                    </div>
+                    <h2 class="text-4xl font-extrabold mb-4">Orçamento Instantâneo</h2>
+                    <p class="text-slate-400 text-lg">Preencha os detalhes da sua carga e inicie a conversa no WhatsApp.</p>
+                </div>
+                
+                <form id="whatsappForm" class="bg-white/5 p-8 rounded-3xl backdrop-blur-md border border-white/10 shadow-2xl">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-sm font-medium mb-2 text-slate-300">Responsável / Empresa</label>
+                            <input type="text" id="nome" required class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="Nome completo">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2 text-slate-300">Tipo de Carga</label>
+                            <select id="servico" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none transition text-slate-300">
+                                <option value="Carga Seca">Carga Seca</option>
+                                <option value="Carga Fracionada">Carga Fracionada</option>
+                                <option value="Mudança">Mudança Residencial/Comercial</option>
+                                <option value="Equipamentos">Maquinários e Equipamentos</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2 text-slate-300">Local de Coleta (Origem)</label>
+                            <input type="text" id="origem" required class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="Cidade/UF">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2 text-slate-300">Local de Entrega (Destino)</label>
+                            <input type="text" id="destino" required class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="Cidade/UF">
+                        </div>
+                    </div>
+                    <div class="mb-8">
+                        <label class="block text-sm font-medium mb-2 text-slate-300">Descrição da Mercadoria</label>
+                        <textarea id="detalhes" rows="4" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="Peso, dimensões, quantidade..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-xl transition duration-300 shadow-lg shadow-blue-500/20 flex items-center justify-center gap-3 text-lg">
+                        <i class="fab fa-whatsapp text-2xl"></i> Enviar para Gabriecci Transportes
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Abas secundárias -->
+        <section id="historia" class="tab-content py-20 px-4 text-center">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl font-bold mb-6">Sobre a Gabriecci Transportes</h2>
+                <p class="text-slate-600 text-lg leading-relaxed mb-6">A Gabriecci Transportes consolidou-se no mercado como sinónimo de compromisso e integridade. Com foco na satisfação do cliente, investimos constantemente em processos que garantem que sua carga chegue ao destino com a máxima segurança.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                    <div class="p-6 bg-white rounded-2xl shadow-sm border border-slate-100">
+                        <i class="fas fa-shield-alt text-blue-600 text-3xl mb-4"></i>
+                        <h3 class="font-bold mb-2">Segurança</h3>
+                        <p class="text-sm text-slate-500">Protocolos rígidos de transporte.</p>
+                    </div>
+                    <div class="p-6 bg-white rounded-2xl shadow-sm border border-slate-100">
+                        <i class="fas fa-clock text-blue-600 text-3xl mb-4"></i>
+                        <h3 class="font-bold mb-2">Pontualidade</h3>
+                        <p class="text-sm text-slate-500">Respeito rigoroso aos prazos.</p>
+                    </div>
+                    <div class="p-6 bg-white rounded-2xl shadow-sm border border-slate-100">
+                        <i class="fas fa-map-marked-alt text-blue-600 text-3xl mb-4"></i>
+                        <h3 class="font-bold mb-2">Rastreio</h3>
+                        <p class="text-sm text-slate-500">Monitorização constante da carga.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="frota" class="tab-content py-20 px-4 bg-slate-50">
+            <div class="max-w-6xl mx-auto text-center">
+                <h2 class="text-4xl font-bold mb-4">Nossa Frota</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto mb-16">Veículos modernos e revisados, preparados para atender diversas necessidades logísticas.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Representação Camião Leve -->
+                    <div class="fleet-card bg-white p-8 rounded-[2.5rem] shadow-xl border border-slate-100">
+                        <div class="w-20 h-20 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-truck text-blue-600 text-4xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-slate-900">Leves e Utilitários</h3>
+                        <p class="text-slate-500 text-sm mb-4">Ideais para entregas urbanas rápidas e cargas fracionadas.</p>
+                        <div class="flex justify-center gap-2">
+                            <span class="px-3 py-1 bg-slate-100 rounded-full text-xs font-bold text-slate-600 uppercase">Até 3.5 Ton</span>
+                        </div>
+                    </div>
+
+                    <!-- Representação Camião Médio -->
+                    <div class="fleet-card bg-white p-8 rounded-[2.5rem] shadow-xl border border-slate-100">
+                        <div class="w-20 h-20 bg-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-truck-pickup text-white text-4xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-slate-900">Truck e Toco</h3>
+                        <p class="text-slate-500 text-sm mb-4">Equilíbrio perfeito entre volume e agilidade para médias distâncias.</p>
+                        <div class="flex justify-center gap-2">
+                            <span class="px-3 py-1 bg-slate-100 rounded-full text-xs font-bold text-slate-600 uppercase">Até 14 Ton</span>
+                        </div>
+                    </div>
+
+                    <!-- Representação Camião Pesado -->
+                    <div class="fleet-card bg-white p-8 rounded-[2.5rem] shadow-xl border border-slate-100">
+                        <div class="w-20 h-20 bg-slate-900 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-truck-moving text-white text-4xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 text-slate-900">Cargas Pesadas</h3>
+                        <p class="text-slate-500 text-sm mb-4">Carretas e bitrens para grandes volumes e longas rotas nacionais.</p>
+                        <div class="flex justify-center gap-2">
+                            <span class="px-3 py-1 bg-slate-100 rounded-full text-xs font-bold text-slate-600 uppercase">Até 40 Ton</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-16 bg-blue-700 p-10 rounded-[3rem] text-white flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="text-left">
+                        <h4 class="text-2xl font-bold">Precisa de um veículo específico?</h4>
+                        <p class="text-blue-100">Nossa central encontra a melhor solução para sua carga.</p>
+                    </div>
+                    <button onclick="switchTab('contrate')" class="bg-white text-blue-700 px-8 py-4 rounded-2xl font-bold hover:bg-blue-50 transition">Falar com Consultor</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-900 text-slate-500 py-10 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p>© 2024 Gabriecci Transportes. Todos os direitos reservados.</p>
+            <p class="text-xs mt-2 italic">Soluções inteligentes em transporte rodoviário.</p>
+        </div>
+    </footer>
+
+    <script>
+        const CENTRAL_NUMBER = "5538998957863";
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            const target = document.getElementById(tabId);
+            if(target) target.classList.add('active');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const overlay = document.getElementById('loadingOverlay');
+            overlay.style.display = 'flex';
+
+            const nome = document.getElementById('nome').value;
+            const servico = document.getElementById('servico').value;
+            const origem = document.getElementById('origem').value;
+            const destino = document.getElementById('destino').value;
+            const detalhes = document.getElementById('detalhes').value;
+
+            const mensagem = encodeURIComponent(
+                `🚛 *GABRIECCI TRANSPORTES - NOVO ORÇAMENTO*\n\n` +
+                `👤 *Solicitante:* ${nome}\n` +
+                `📦 *Serviço:* ${servico}\n` +
+                `📍 *De:* ${origem}\n` +
+                `🏁 *Para:* ${destino}\n` +
+                `📝 *Detalhes:* ${detalhes}\n\n` +
+                `_Pedido gerado via Website Gabriecci_`
+            );
+
+            const url = `https://api.whatsapp.com/send?phone=${CENTRAL_NUMBER}&text=${mensagem}`;
+
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                window.open(url, '_blank');
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
